@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <title>🏆 鲸周奖励中心</title>
 <script src="https://telegram.org"></script>
-<script src="./config.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#070b14 url('./IMG_1117.jpeg') center/cover no-repeat fixed;color:#f9fafb;padding:12px 12px 82px;min-height:100vh}
+body{background:radial-gradient(circle at top,#1e1b4b 0%,#070b14 60%,#03050a 100%);color:#f9fafb;padding:12px 12px 82px;min-height:100vh}
 .box{max-width:480px;margin:0 auto}
 .card{background:rgba(11,17,32,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(251,191,36,.32);border-radius:15px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .u-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -28,7 +27,7 @@ body{background:#070b14 url('./IMG_1117.jpeg') center/cover no-repeat fixed;colo
 .dbox.done{border-color:#10b981;background:rgba(16,185,129,.18);opacity:.7}
 .dbox.today{border-color:#fbbf24;background:rgba(245,158,11,.25)}
 .abtn{background:linear-gradient(90deg,#fbbf24,#d97706);color:#111827;border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-.abtn:disabled{background:#374151;color:#9ca3af}
+.abtn:disabled{background:#374151;color:#9ca3af;cursor:not-allowed}
 .fbtn{width:100%;padding:12px;font-size:14px}
 .arow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .titem{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(75,85,99,.4);gap:8px}
@@ -38,15 +37,14 @@ body{background:#070b14 url('./IMG_1117.jpeg') center/cover no-repeat fixed;colo
 .ritem{background:rgba(10,15,28,.82);border:1.5px solid #374151;border-radius:10px;padding:10px 6px;text-align:center;position:relative;cursor:pointer}
 .ritem.full{grid-column:span 2}
 .ritem.active{border-color:#fbbf24!important;background:rgba(245,158,11,.28)!important}
-.ritem.disabled{opacity:.45}
 .rtag{position:absolute;top:-7px;right:6px;background:#dc2626;color:#fff;font-size:10px;padding:1px 5px;border-radius:4px}
 label{display:block;font-size:12px;margin:10px 0 5px;color:#e5e7eb}
 input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #4b5563;background:rgba(10,15,28,.9);color:#fff;font-size:13px}
-.ubox{border:1.5px dashed #6b7280;border-radius:8px;background:rgba(10,15,28,.85);padding:14px;text-align:center;position:relative}
-.ubox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2}
+.ubox{border:1.5px dashed #6b7280;border-radius:8px;background:rgba(10,15,28,.85);padding:14px;text-align:center;position:relative;cursor:pointer}
+.ubox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2;cursor:pointer}
 .pwrap{display:none;position:relative;z-index:3}
 .pwrap img{max-width:100%;max-height:170px;border-radius:6px}
-.delimg{position:absolute;top:5px;right:5px;background:#dc2626;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:11px;z-index:4}
+.delimg{position:absolute;top:5px;right:5px;background:#dc2626;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:11px;z-index:4;cursor:pointer}
 .msg{margin-top:10px;padding:9px;border-radius:8px;font-size:12px;display:none}
 .ok{display:block;background:rgba(16,185,129,.25);color:#6ee7b7;border:1px solid #10b981}
 .err{display:block;background:rgba(239,68,68,.25);color:#fca5a5;border:1px solid #ef4444}
@@ -67,6 +65,7 @@ input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #4
 </head>
 <body>
 <div class="box">
+  <!-- 顶部用户信息卡片 -->
   <div class="card">
     <div class="u-row">
       <div class="u-left">
@@ -82,6 +81,7 @@ input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #4
     </div>
   </div>
 
+  <!-- 1. 首页 -->
   <div id="page-home" class="page active">
     <div class="card pts-card">
       <div style="font-size:12px;color:#fde68a">我的可用积分</div>
@@ -101,12 +101,13 @@ input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #4
     </div>
   </div>
 
+  <!-- 2. 充值奖励页 -->
   <div id="page-recharge" class="page">
     <div class="card">
       <div class="rule">📅 每月 <b>15号、30号</b> 统一发放<br>⚠️ <b>50u</b> 与 <b>200u</b> 档位每月仅限 <b>15号</b> 申请一次</div>
       <div class="rgrid">
-        <div class="ritem" data-o15="1" onclick="pick(this,1,'👑 50u 领 38c (只能15号一次)')"><span class="rtag">只能15号一次</span><div style="font-size:13px;font-weight:700">👑 50u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">38c</div><div style="font-size:11px;color:#9ca3af">每月15号限领一次</div></div>
-        <div class="ritem" data-o15="1" onclick="pick(this,1,'👑 200u 领 58c (只能15号一次)')"><span class="rtag">只能15号一次</span><div style="font-size:13px;font-weight:700">👑 200u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">58c</div><div style="font-size:11px;color:#9ca3af">每月15号限领一次</div></div>
+        <div class="ritem" onclick="pick(this,1,'👑 50u 领 38c (只能15号一次)')"><span class="rtag">只能15号一次</span><div style="font-size:13px;font-weight:700">👑 50u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">38c</div><div style="font-size:11px;color:#9ca3af">每月15号限领一次</div></div>
+        <div class="ritem" onclick="pick(this,1,'👑 200u 领 58c (只能15号一次)')"><span class="rtag">只能15号一次</span><div style="font-size:13px;font-weight:700">👑 200u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">58c</div><div style="font-size:11px;color:#9ca3af">每月15号限领一次</div></div>
         <div class="ritem" onclick="pick(this,0,'👑 500u 领 88c')"><div style="font-size:13px;font-weight:700">👑 500u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">88c</div><div style="font-size:11px;color:#9ca3af">15号 / 30号发放</div></div>
         <div class="ritem" onclick="pick(this,0,'👑 1500u 领 158c')"><div style="font-size:13px;font-weight:700">👑 1500u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">158c</div><div style="font-size:11px;color:#9ca3af">15号 / 30号发放</div></div>
         <div class="ritem" onclick="pick(this,0,'👑 3000u 领 238c')"><div style="font-size:13px;font-weight:700">👑 3000u</div><div style="font-size:20px;font-weight:800;color:#fbbf24">238c</div><div style="font-size:11px;color:#9ca3af">15号 / 30号发放</div></div>
